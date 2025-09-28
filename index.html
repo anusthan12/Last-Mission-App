@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Mission App</title>
+    <style>
+        /* 
+        CSS SECTION - THE NEON ARMOR
+        This is where we make our app look like a hacker terminal with graffiti chaos
+        Think of CSS as painting the robot with glowing neon colors
+        */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            color: #00ff00;
+            font-family: 'Orbitron', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated matrix-style background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 98%, #00ff0020 100%),
+                linear-gradient(transparent 98%, #00ff0020 100%);
+            background-size: 20px 20px;
+            animation: matrix 20s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes matrix {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+        
+        .container {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff00;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 
+                0 0 20px #00ff00,
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
+            position: relative;
+        }
+        
+        /* Glitch effect for headers */
+        .glitch {
+            position: relative;
+            color: #00ff00;
+            font-size: 2.5em;
+            font-weight: 900;
+            text-transform: uppercase;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        .tagline {
+            color: #ff0080;
+            font-size: 1.2em;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #ff0080;
+        }
+        
+        .mission-btn {
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        
+        .mission-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #00ff00;
+        }
+        
+        .destruction-buttons {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .destruct-btn {
+            background: linear-gradient(45deg, #ff0040, #cc0030);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            font-family: 'Orbitron', monospace;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px #ff0040;
+        }
+        
+        .destruct-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff0040;
+        }
+        
+        .deleted-state {
+            display: none;
+        }
+        
+        .skull {
+            font-size: 4em;
+            color: #ff0040;
+            text-shadow: 0 0 20px #ff0040;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .warning-text {
+            color: #ff0040;
+            font-size: 1.5em;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #ff0040;
+        }
+        
+        .terminal-text {
+            color: #00ff00;
+            font-size: 1em;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <!--
+    HTML SECTION - THE ROBOT SKELETON
+    This is the basic structure of our app, like building the frame of a robot
+    We have different "states" that show/hide depending on whether the app has been used
+    -->
+    
+    <div class="container">
+        <!-- FIRST TIME USE STATE - Shows when app is fresh/unused -->
+        <div id="fresh-state">
+            <h1 class="glitch">⚡ LAST MISSION ⚡</h1>
+            <p class="tagline">"One shot. One use. One mission."</p>
+            
+            <div class="terminal-text">
+                > SYSTEM STATUS: ARMED AND READY<br>
+                > WARNING: THIS APP WILL SELF-DESTRUCT AFTER USE<br>
+                > PROCEED WITH CAUTION, AGENT...
+            </div>
+            
+            <button class="mission-btn" id="start-mission">
+                🚀 START MISSION
+            </button>
+            
+            <!-- Hidden buttons that appear after first use -->
+            <div class="destruction-buttons" id="destruction-phase">
+                <div class="warning-text">⚠️ MISSION COMPLETE ⚠️</div>
+                <div class="terminal-text">
+                    > INITIATING SELF-DESTRUCT SEQUENCE<br>
+                    > CHOOSE YOUR DESTRUCTION METHOD:
+                </div>
+                
+                <button class="destruct-btn" onclick="destroyApp()">💥 MISSION DECLINE</button>
+                <button class="destruct-btn" onclick="destroyApp()">✅ MISSION ACCEPTED</button>
+                <button class="destruct-btn" onclick="destroyApp()">🔥 BURN EVIDENCE</button>
+                <button class="destruct-btn" onclick="destroyApp()">💀 TERMINATE</button>
+                <button class="destruct-btn" onclick="destroyApp()">⚡ SYSTEM WIPE</button>
+            </div>
+        </div>
+        
+        <!-- DESTROYED STATE - Shows after the app has been used once -->
+        <div id="deleted-state" class="deleted-state">
+            <div class="skull">💀</div>
+            <h2 class="warning-text">APP DELETED FOREVER</h2>
+            <div class="terminal-text">
+                > MISSION STATUS: TERMINATED<br>
+                > SYSTEM STATUS: PERMANENTLY DESTROYED<br>
+                > RESTART IMPOSSIBLE<br>
+                > THANK YOU FOR PLAYING...
+            </div>
+            <div style="color: #666; margin-top: 20px; font-size: 0.8em;">
+                Refresh the page won't help. This app remembers it's dead. 🪦
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /*
+        JAVASCRIPT SECTION - THE ROBOT'S BRAIN
+        This is where the magic happens! JS controls the app's behavior and memory
+        Think of this as the robot's brain that remembers if it has already fought one battle
+        */
+        
+        // SAMPLE WORK for Hackathon Prototype
+        // Built for "Last Mission App" - deletes itself after one use
+        
+        /*
+        CORE LOGIC EXPLANATION:
+        1. When the page loads, check if the app was used before (using localStorage)
+        2. If it was used before → show "DELETED FOREVER" screen
+        3. If it's fresh → show the mission button
+        4. When mission button is clicked → show destruction buttons
+        5. When any destruction button is clicked → mark app as "used" and show deleted state
+        
+        ANDROID/iOS BEHAVIOR EXPLANATION:
+        If you wrap this project in Android or iOS, it behaves the same way, just with a few changes:
+        
+        1. ANDROID (WebView/Capacitor/Ionic):
+           - The HTML+CSS+JS code is loaded inside a WebView
+           - localStorage works the same → stored inside the app's sandbox
+           - Once the user opens and clicks → it stays "deleted" even if they reopen the app
+        
+        2. iOS (WKWebView/Capacitor):
+           - Same principle — localStorage is saved inside iOS app storage
+           - Once deleted, it persists across app launches until the app is uninstalled/reset
+        
+        3. NATIVE Android/iOS Code (Java/Kotlin or Swift):
+           - Instead of localStorage, you'd use:
+             * Android → SharedPreferences (key-value storage)
+             * iOS → UserDefaults (key-value storage)
+           - Both store a flag like "used = true" the first time
+           - On app start, check the flag → if true, immediately show "App Deleted Forever"
+        
+        So whether in browser or native app, the logic is the same:
+        Save a flag on first use → check it on every launch → disable after first time
+        */
+        
+        // Key for storing the "used" state in localStorage (browser memory)
+        const USED_KEY = 'lastMissionAppUsed';
+        
+        // Function that runs when the page loads
+        function initializeApp() {
+            console.log('🚀 Initializing Last Mission App...');
+            
+            // Check if the app has been used before
+            // localStorage.getItem() retrieves saved data from browser memory
+            const hasBeenUsed = localStorage.getItem(USED_KEY);
+            
+            if (hasBeenUsed === 'true') {
+                // App was used before → show destroyed state
+                console.log('💀 App was previously used - showing destroyed state');
+                showDeletedState();
+            } else {
+                // App is fresh → show normal interface
+                console.log('✨ Fresh app - ready for first mission');
+                showFreshState();
+                setupMissionButton();
+            }
+        }
+        
+        // Show the fresh/unused app interface
+        function showFreshState() {
+            document.getElementById('fresh-state').style.display = 'block';
+            document.getElementById('deleted-state').style.display = 'none';
+        }
+        
+        // Show the destroyed app interface
+        function showDeletedState() {
+            document.getElementById('fresh-state').style.display = 'none';
+            document.getElementById('deleted-state').style.display = 'block';
+        }
+        
+        // Set up the main mission button functionality
+        function setupMissionButton() {
+            const missionBtn = document.getElementById('start-mission');
+            
+            missionBtn.addEventListener('click', function() {
+                console.log('🎯 Mission started - showing destruction options');
+                
+                // Hide the mission button and show destruction buttons
+                missionBtn.style.display = 'none';
+                document.getElementById('destruction-phase').style.display = 'block';
+                
+                // Add some dramatic effect
+                setTimeout(() => {
+                    document.querySelector('.container').style.animation = 'glitch 0.5s infinite';
+                }, 1000);
+            });
+        }
+        
+        // The final destruction function - this "kills" the app forever
+        function destroyApp() {
+            console.log('💥 DESTRUCTION INITIATED - App will be permanently disabled');
+            
+            // Save the "used" flag to localStorage
+            // This is the critical line that makes the app remember it's been used
+            localStorage.setItem(USED_KEY, 'true');
+            
+            // Show destruction animation
+            document.querySelector('.container').style.transform = 'scale(0.8)';
+            document.querySelector('.container').style.opacity = '0.5';
+            
+            // After animation, show the deleted state
+            setTimeout(() => {
+                showDeletedState();
+                console.log('🪦 App successfully destroyed - will never work again until localStorage is cleared');
+            }, 1500);
+        }
+        
+        /*
+        TESTING HELPER FUNCTIONS (for development only):
+        Uncomment these lines in browser console to test different states:
+        
+        // To reset the app (make it fresh again):
+        // localStorage.removeItem('lastMissionAppUsed'); location.reload();
+        
+        // To manually destroy the app:
+        // destroyApp();
+        
+        // To check if app is destroyed:
+        // console.log('App destroyed:', localStorage.getItem('lastMissionAppUsed') === 'true');
+        */
+        
+        // Start the app when the page loads
+        // This is like pressing the robot's power button
+        window.addEventListener('load', initializeApp);
+        
+        /*
+        HACKATHON NOTES:
+        This prototype proves the hypothesis: "Can you build an app that deletes itself after one use?"
+        
+        Answer: YES! 
+        - Uses localStorage to remember usage state
+        - Persists across browser sessions
+        - Works in mobile WebView containers
+        - Could be adapted for native apps using SharedPreferences/UserDefaults
+        
+        The "graffiti chaos" aesthetic comes from:
+        - Glitch animations
+        - Neon terminal colors
+        - Matrix-style background
+        - Dramatic destruction sequence
+        
+        This is raw, fast, and proves the point! 🪩
+        */
+    </script>
+</body>
+</html>
